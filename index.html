@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Zeng, CPA · Finance Workflow Designer</title>
+<meta name="description" content="Jack Zeng, CPA. Finance workflow designer in Vancouver: process improvement, close and reconciliation, and simple AI-assisted tools for finance teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0;background:#0E1422}
+a{color:#8FB0E3}a:hover{color:#FFFFFF}
+.page{min-height:100vh;font-family:Inter,sans-serif;color:#E8EDF5;background-image:linear-gradient(180deg,rgba(10,15,27,0.55),rgba(10,15,27,0.88)),url(bg.jpg);background-size:cover;background-position:center;background-attachment:fixed}
+.stage{box-sizing:border-box;padding:calc(50vh - 250px) 20px 48px;display:flex;justify-content:center;transition:padding .7s cubic-bezier(.65,0,.35,1)}
+.stage.e{padding:16px 20px 0;transition:padding .7s cubic-bezier(.65,0,.35,1)}
+.card{width:100%;max-width:420px;background:rgba(20,28,46,0.92);border:1px solid #2A3650;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,0.45);padding:40px 32px 28px;box-sizing:border-box;will-change:max-width,padding;transition:max-width .7s cubic-bezier(.65,0,.35,1),padding .7s cubic-bezier(.65,0,.35,1),border-radius .7s cubic-bezier(.65,0,.35,1)}
+.card.e{max-width:1040px;padding:12px 20px;border-radius:16px;transition:max-width .7s cubic-bezier(.65,0,.35,1) .35s,padding .7s cubic-bezier(.65,0,.35,1) .35s,border-radius .7s cubic-bezier(.65,0,.35,1) .35s}
+.inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;animation:inA .6s .25s both cubic-bezier(.22,1,.36,1)}
+.card.e .inner{flex-direction:row;flex-wrap:wrap;align-items:center;text-align:left;gap:16px;animation:inB .5s .7s both cubic-bezier(.22,1,.36,1)}
+@keyframes inA{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes inB{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.photo{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid #2A3650;flex:none}
+.card.e .photo{width:44px;height:44px;border-width:2px}
+.id{display:flex;flex-direction:column;gap:6px;min-width:0}
+.card.e .id{flex:1 1 220px;gap:0}
+.card.e h1{font-size:20px !important}
+.card.e .sub1{font-size:13px}
+.sub1{margin:0;font-size:15px;font-weight:500;color:#A3B0C6}
+.btns{display:flex;justify-content:center;gap:8px}
+.card.e .btns{flex:0 0 auto}
+.btns .btn{flex:none;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid #34425E;color:#C3CDDC;background:transparent}
+.btns .btn:hover{background:#22304A;color:#FFFFFF;border-color:#4A5A7A}
+.btn{flex:1;text-decoration:none;padding:13px 18px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid #34425E;color:#E8EDF5;text-align:center;transition:background .25s,border-color .25s,color .25s}
+.btn.dark{background:#8FB0E3;color:#0E1422;border-color:#8FB0E3}
+.btn.dark:hover{background:#B3CBF0;color:#0E1422}
+.toggle{width:100%;margin-top:6px;background:#8FB0E3;color:#0E1422;border:none;border-radius:14px;font:inherit;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;padding:16px 20px;min-height:56px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 30px rgba(143,176,227,0.25);transition:background .25s,transform .25s,box-shadow .25s}
+.toggle:hover{background:#B3CBF0;transform:translateY(-2px);box-shadow:0 14px 36px rgba(143,176,227,0.35)}
+.card.e .toggle{width:auto;margin:0;background:transparent;color:#8FB0E3;box-shadow:none;font-family:Inter,sans-serif;font-size:13px;font-weight:600;padding:8px 6px;min-height:36px;border-radius:8px}
+.card.e .toggle:hover{color:#FFFFFF;transform:none}
+.card.e .toggle{order:3}
+.details{max-width:1040px;margin:0 auto;padding:20px 20px 64px;box-sizing:border-box;animation:rise .8s .95s both cubic-bezier(.22,1,.36,1)}
+.sheet{background:rgba(20,28,46,0.92);border:1px solid #2A3650;border-radius:28px;box-shadow:0 12px 40px rgba(0,0,0,0.35);padding:48px 56px 56px;display:flex;flex-direction:column;gap:36px}
+.lede{margin:0;max-width:48rem;font-family:'Space Grotesk',sans-serif;font-size:28px;line-height:1.35;font-weight:500;letter-spacing:-.01em;color:#F2F5FA}
+.lede em{font-style:normal;color:#8FB0E3}
+.lede .hl{color:#8FB0E3}
+.lede{min-height:2.7em}
+.caret{display:inline-block;width:3px;height:1em;margin-left:3px;vertical-align:-0.12em;background:#8FB0E3;animation:blink .9s steps(1) infinite}
+.caret.done{animation:blink .9s steps(1) 3 forwards}
+@keyframes blink{50%{opacity:0}}
+.pillars{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:28px;padding:4px 0 8px}
+.flow{position:absolute;inset:0;width:100%;height:250px;overflow:visible;pointer-events:none}
+.fline,.fglow{fill:none;stroke:url(#fg);stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1)}
+.fline{stroke-width:2.5}
+.fglow{stroke-width:10;opacity:.18}
+.pillars.show .fline,.pillars.show .fglow{stroke-dashoffset:0}
+.pl{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;padding:22px 20px 20px;background:#141C2E;border:1px solid #2A3650;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,0.3);opacity:0;transform:translateY(16px) scale(.97);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s}
+.pl:nth-child(odd){margin-top:110px}
+.pillars.show .pl{opacity:1;transform:none}
+.pillars.show .pl:hover{transform:translateY(-4px);border-color:#8FB0E3;box-shadow:0 0 0 1px #8FB0E3,0 18px 40px rgba(0,0,0,0.4)}
+.pillars.show .pl:nth-child(2){transition-delay:.15s}
+.pillars.show .pl:nth-child(3){transition-delay:.45s}
+.pillars.show .pl:nth-child(4){transition-delay:.75s}
+.pillars.show .pl:nth-child(5){transition-delay:1.05s}
+.pn{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:#0E1422;background:#7FA8F0}
+.pl:nth-child(3) .pn{background:#5FCFB4}.pl:nth-child(4) .pn{background:#7FD8C8}.pl:nth-child(5) .pn{background:#B59CF5}
+.pl strong{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#F2F5FA}
+.pl span:last-child{font-size:14px;line-height:1.55;color:#A3B0C6}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:#0F1626;border:1px solid #2A3650;border-radius:12px;align-self:flex-start}
+.tab{border:none;background:transparent;font:inherit;font-size:15px;font-weight:600;color:#A3B0C6;padding:10px 20px;min-height:44px;border-radius:9px;cursor:pointer;transition:background .25s,color .25s}
+.tab:hover{color:#FFFFFF}
+.tab.on{background:#22304A;color:#FFFFFF}
+.exp{display:flex;flex-direction:column;gap:20px}
+.rolelist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;border-top:2px solid #2A3650}
+.rbtn{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;background:transparent;border:none;border-top:2px solid transparent;margin-top:-2px;padding:18px 16px 16px 0;cursor:pointer;transition:border-color .35s}
+.rbtn:hover .rt{color:#FFFFFF}
+.rbtn.on{border-top-color:#8FB0E3}
+.ry{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:#6F7D96;transition:color .3s}
+.rt{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;color:#A3B0C6;transition:color .3s}
+.ro{font-size:13px;color:#6F7D96}
+.rbtn.on .ry{color:#8FB0E3}.rbtn.on .rt{color:#FFFFFF}.rbtn.on .ro{color:#A3B0C6}
+.rdetail{background:#0F1626;border:1px solid #2A3650;border-radius:20px;padding:36px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px 40px}
+.rhead{grid-column:1 / -1;display:flex;flex-direction:column}
+.rmeta{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6F7D96}
+.rdetail h3{margin:8px 0 0;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:#FFFFFF}
+.org{margin:4px 0 0;font-size:15px;color:#8FB0E3;font-weight:500}
+.rsum{margin:16px 0 8px;font-size:16px;line-height:1.65;color:#D3DBE8;max-width:48rem}
+.sub{display:block;margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6F7D96}
+.rdetail ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.6;color:#C3CDDC}
+.rdetail li{padding-left:22px;position:relative}
+.rdetail li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:2px;background:#8FB0E3}
+.rtools{display:flex;flex-direction:column}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#1B2539;border:1px solid #2A3650;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:500;color:#D3DBE8}
+.case{display:block}
+.shot{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid #2A3650;box-shadow:0 20px 50px rgba(0,0,0,0.45);transform:perspective(1200px) rotateY(4deg);transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s}
+.shot:hover{transform:perspective(1200px) rotateY(0deg) translateY(-4px);box-shadow:0 28px 60px rgba(0,0,0,0.55)}
+.shot img{display:block;width:100%;height:auto}
+.shotcta{position:absolute;right:14px;bottom:14px;background:#8FB0E3;color:#0E1422;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.shot:hover .shotcta{opacity:1;transform:none}
+.ctext{display:flex;flex-direction:column;gap:14px}
+.ctag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#5FCFB4}
+.ctext h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:30px;color:#FFFFFF}
+.clead{margin:0;font-size:16px;line-height:1.6;color:#D3DBE8}
+.csteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-left:16px;border-left:2px solid #2A3650}
+.csteps p{margin:2px 0 0;font-size:14px;line-height:1.6;color:#A3B0C6}
+.cs{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8FB0E3}
+.cbtns{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:4px}
+.cbtns .btn{flex:none}
+.cnote{font-size:13px;color:#6F7D96}
+.tl{list-style:none;margin:0;padding:0 0 0 8px;position:relative;max-width:720px}
+.tl::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:linear-gradient(#8FB0E3,#2A3650)}
+.tl li{position:relative;padding:0 0 36px 44px;display:flex;flex-direction:column;gap:4px}
+.tl li:last-child{padding-bottom:0}
+.tl .dot{position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:#141C2E;border:3px solid #8FB0E3;box-sizing:border-box;transition:transform .25s,background .25s}
+.tl li:hover .dot{transform:scale(1.25);background:#8FB0E3}
+.tl .ty{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8FB0E3}
+.tl strong{font-family:'Space Grotesk',sans-serif;font-size:21px;color:#FFFFFF}
+.tl li > span:last-child{font-size:15px;color:#A3B0C6}
+.tk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tg{--c:#7FA8F0;background:#0F1626;border:1px solid #2A3650;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px;transition:border-color .3s,box-shadow .3s,transform .3s}
+.tg.teal{--c:#5FCFB4}.tg.violet{--c:#B59CF5}.tg.amber{--c:#F0B866}
+.tg:hover{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 16px 40px rgba(0,0,0,0.35);transform:translateY(-4px)}
+.ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--c);background:rgba(255,255,255,0.05);border:1px solid #2A3650;transition:background .3s,color .3s}
+.tg:hover .ic{background:var(--c);color:#0E1422}
+.tg h4{margin:0;font-family:'Space Grotesk',sans-serif;font-size:19px;color:#FFFFFF}
+.tg p{margin:-8px 0 0;font-size:14px;color:#A3B0C6}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchips span{border:1px solid #2A3650;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:500;color:#D3DBE8;transition:background .2s,color .2s,border-color .2s}
+.tchips span:hover{background:var(--c);border-color:var(--c);color:#0E1422}
+.rdetail{display:block}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.area{--c:#7FA8F0;background:#141C2E;border:1px solid #2A3650;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .3s,transform .3s,box-shadow .3s}
+.area:hover{border-color:var(--c);transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,0.35)}
+.aic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--c);background:rgba(255,255,255,0.05);border:1px solid #2A3650;transition:background .3s,color .3s}
+.area:hover .aic{background:var(--c);color:#0E1422}
+.area strong{font-family:'Space Grotesk',sans-serif;font-size:18px;color:#FFFFFF}
+.area p{margin:0;font-size:14px;line-height:1.6;color:#C3CDDC}
+.atags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.atags span{font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid #2A3650;color:#A3B0C6}
+.hls{margin-top:8px}
+.hlrow{display:flex;flex-direction:column;gap:10px}
+.hlrow span{font-size:15px;line-height:1.55;color:#D3DBE8;padding:12px 16px;background:#141C2E;border:1px solid #2A3650;border-radius:12px}
+@media (max-width:760px){.areas{grid-template-columns:1fr}}
+.fade{animation:fd .45s both cubic-bezier(.22,1,.36,1)}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{display:none}.pl:nth-child(odd){margin-top:0}.tk{grid-template-columns:1fr}.csteps{grid-template-columns:1fr}.shot{transform:none}.rdetail{grid-template-columns:1fr}}
+@media (max-width:640px){.sheet{padding:28px 20px 32px}.pillars{grid-template-columns:1fr}.rolelist{grid-template-columns:repeat(2,minmax(0,1fr))}.lede{font-size:22px}.rdetail{padding:24px}.card.e .btns{width:100%}}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+.mono{display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:48px;color:#0E1422;background:linear-gradient(135deg,#8FB0E3,#5FCFB4 60%,#B59CF5);letter-spacing:-.02em;transition:font-size .7s cubic-bezier(.65,0,.35,1) .35s}
+.card.e .mono{font-size:16px}
+button.btn{font:inherit;cursor:pointer}
+.btns .btn{font-size:13px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(8,12,22,0.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;animation:fd .3s both}
+.mbox{position:relative;width:100%;max-width:460px;background:#141C2E;border:1px solid #2A3650;border-radius:22px;padding:32px 28px 28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,0.5);font-family:Inter,sans-serif;color:#E8EDF5}
+.mbox h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px}
+.msub{margin:-6px 0 4px;font-size:14px;color:#A3B0C6}
+.mbox label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#C3CDDC}
+.mbox input,.mbox textarea{font:inherit;font-size:16px;font-weight:400;color:#F2F5FA;background:#0F1626;border:1px solid #2A3650;border-radius:10px;padding:11px 12px;resize:vertical}
+.mbox input:focus,.mbox textarea:focus,.mbox button:focus-visible,.btn:focus-visible,.toggle:focus-visible,.tab:focus-visible,.rbtn:focus-visible{outline:2px solid #8FB0E3;outline-offset:2px}
+.mclose{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:none;background:transparent;color:#A3B0C6;font-size:24px;cursor:pointer}
+.mclose:hover{background:#22304A;color:#FFFFFF}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.mstatus{margin:0;min-height:1.2em;font-size:14px}
+.mstatus.ok{color:#5FCFB4}.mstatus.err{color:#F0A08F}
+.msend{margin-top:2px}
+.msend:disabled{opacity:.7;cursor:default;transform:none}
+section[data-panel]{display:block}
+.rtop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:20px}
+.skills{background:#141C2E;border:1px solid #2A3650;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.skills .sub{margin:0}
+.skl{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#D3DBE8;margin-bottom:6px}
+.skv{font-variant-numeric:tabular-nums;color:#6F7D96;font-size:13px}
+.skt{height:8px;border-radius:999px;background:#0F1626;overflow:hidden}
+.skt i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#7FA8F0,#5FCFB4);transition:width .9s cubic-bezier(.22,1,.36,1) var(--d)}
+.skt i.go{width:var(--w)}
+.rdetail{display:block!important}
+.rtop .rhead{grid-column:auto}
+.areas.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.areas.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.areas.n3,.areas.n4{grid-template-columns:1fr}}
+@media (max-width:760px){.rtop{grid-template-columns:1fr;gap:16px}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="stage c" id="stage">
+<main class="card c" id="card">
+<div class="inner" id="inner">
+<span class="photo mono" aria-hidden="true">JZ</span>
+<div class="id">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em">Jack Zeng, CPA</h1>
+<p class="sub1">Finance Workflow Designer · Vancouver</p>
+</div>
+<button class="toggle" type="button" id="toggle">See my work →</button>
+<div class="btns">
+<a class="btn" href="https://www.linkedin.com/in/jackzeng86/" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</div>
+</main>
+</div>
+
+<div class="details" id="details" hidden>
+<div class="sheet">
+
+<p class="lede" id="lede"><span id="ledeText"></span><span class="caret" id="caret" aria-hidden="true"></span></p>
+
+<div class="pillars" id="pillars">
+<svg class="flow" aria-hidden="true" viewBox="0 0 1000 250" preserveAspectRatio="none">
+<defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7FA8F0"></stop><stop offset="0.5" stop-color="#5FCFB4"></stop><stop offset="1" stop-color="#B59CF5"></stop></linearGradient></defs>
+<path class="fglow" d="M 125 70 C 250 70, 250 180, 375 180 S 500 70, 625 70 S 750 180, 875 180" vector-effect="non-scaling-stroke"></path>
+<path class="fline" d="M 125 70 C 250 70, 250 180, 375 180 S 500 70, 625 70 S 750 180, 875 180" vector-effect="non-scaling-stroke"></path>
+</svg>
+<div class="pl"><span class="pn">01</span><strong>See the whole system</strong><span>Read the full process with an auditor's eye, from source data to final report.</span></div>
+<div class="pl"><span class="pn">02</span><strong>Design for the people</strong><span>Start with who uses it and where they get stuck.</span></div>
+<div class="pl"><span class="pn">03</span><strong>Build simply with AI</strong><span>Small AI-assisted tools the team can own and maintain.</span></div>
+<div class="pl"><span class="pn">04</span><strong>Design in the controls</strong><span>Accuracy and risk handled at the design stage, not after.</span></div>
+</div>
+
+<div class="tabs" role="tablist">
+<button type="button" role="tab" class="tab on" data-tab="exp">Experience</button>
+<button type="button" role="tab" class="tab" data-tab="edu">Education</button>
+<button type="button" role="tab" class="tab" data-tab="tools">Toolkit</button>
+<button type="button" role="tab" class="tab" data-tab="work">Projects</button>
+</div>
+
+<section data-panel="work" class="fade" hidden>
+<article class="case">
+<div class="ctext">
+<span class="ctag">Side project · Team tool</span>
+<h3>FP&amp;A Team Board</h3>
+<p class="clead">A small tool I designed for our own team: a shared board that shows who is preparing what, what is waiting for review, and what is due next, for a four-person finance team.</p>
+<div class="csteps">
+<div><span class="cs">Problem</span><p>Month-end work moved between preparers, reviewers and the director by email and chat, so it was hard to see who had what and what was close to its deadline.</p></div>
+<div><span class="cs">People</span><p>Preparers, a senior manager who reviews, and a director who approves. Each person gets their own page.</p></div>
+<div><span class="cs">Design</span><p>Lanes for each preparing and review stage, drag-to-send handoffs, deadline colours, a team calendar, and a full task history with undo. It runs from a shared OneDrive folder with no new software.</p></div>
+</div>
+<div class="cbtns"><a class="btn dark" href="demo/" target="_blank" rel="noopener">Try the demo ↗</a><span class="cnote">Sample tasks and names</span></div>
+</div>
+</article>
+<article class="case" style="margin-top:40px;padding-top:40px;border-top:1px solid #2A3650">
+<div class="ctext">
+<span class="ctag">Side project · Personal tool</span>
+<h3>Ledger: income &amp; expense tracker</h3>
+<p class="clead">My own bookkeeping system: I log each purchase from my iPhone in a couple of taps, it lands in a Google Sheet, and a dashboard turns five years of records into trends, category breakdowns and same-period-last-year comparisons.</p>
+<div class="csteps">
+<div><span class="cs">Problem</span><p>Years of spending history sat in nine separate Excel files, with no quick way to log on the go or compare one period with another.</p></div>
+<div><span class="cs">People</span><p>Me, logging on the go and reviewing monthly. Family money is kept in its own ledger so it never mixes into my personal numbers.</p></div>
+<div><span class="cs">Design</span><p>iPhone Shortcuts post to a Google Apps Script that writes to the sheet. The dashboard shows month, year and all-time views, savings rate, a housing-excluded view, and click-through from each category to its transactions.</p></div>
+</div>
+<div class="cbtns"><a class="btn dark" href="ledger/" target="_blank" rel="noopener">Try the demo ↗</a><span class="cnote">Sample data · best on a phone</span></div>
+</div>
+</article>
+<article class="case" style="margin-top:40px;padding-top:40px;border-top:1px solid #2A3650">
+<div class="ctext">
+<span class="ctag" style="color:#B59CF5">Side project · Personal app</span>
+<h3>FlightWall Live</h3>
+<p class="clead">A web app that shows the passenger flights passing near me, one at a time, on a live map.</p>
+<div class="csteps">
+<div><span class="cs">Idea</span><p>Look out the window, see a plane, and know where it's going, without opening a busy flight tracker.</p></div>
+<div><span class="cs">Experience</span><p>Passenger flights only, a search radius from 20 to 300 km, auto refresh, and a compass to set which way the window faces.</p></div>
+<div><span class="cs">Details</span><p>A flight panel with the route and airport departures and arrivals, tap the map to set a location, and it works on a phone.</p></div>
+</div>
+<div class="cbtns"><a class="btn dark" href="https://flightwall-api-iota.vercel.app/" target="_blank" rel="noopener">Open FlightWall ↗</a><span class="cnote">Live app</span></div>
+</div>
+</article>
+</section>
+
+<section data-panel="exp" class="fade">
+<div class="exp">
+<div class="rolelist" id="rolelist"></div>
+<div id="rdetail"></div>
+</div>
+</section>
+
+<section data-panel="edu" class="fade" hidden>
+<ol class="tl">
+<li><span class="dot"></span><span class="ty">2022 – 2025</span><strong>CPA, Canada</strong><span>Chartered Professional Accountant · Audit &amp; Taxation, Review Engagement pathway</span></li>
+<li><span class="dot"></span><span class="ty">2019 – 2021</span><strong>Bachelor of Business Administration</strong><span>British Columbia Institute of Technology (BCIT) · Burnaby</span></li>
+<li><span class="dot"></span><span class="ty">2013 – 2017</span><strong>Bachelor of Economics</strong><span>Guangdong University of Foreign Studies · Guangzhou</span></li>
+</ol>
+</section>
+
+<section data-panel="tools" class="fade" hidden>
+<div class="tk">
+<div class="tg">
+<span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>
+<h4>Automation</h4><p>Remove repetitive work</p>
+<div class="tchips"><span>Excel / VBA</span><span>Power Query</span><span>Power BI</span><span>Microsoft Lists</span></div>
+</div>
+<div class="tg violet">
+<span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg></span>
+<h4>AI tools</h4><p>Faster analysis and builds</p>
+<div class="tchips"><span>Microsoft Copilot</span><span>Gemini</span><span>Claude</span><span>ChatGPT Codex</span></div>
+</div>
+<div class="tg teal">
+<span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 17 9 5 9-5"></path></svg></span>
+<h4>Systems</h4><p>Where the numbers live</p>
+<div class="tchips"><span>Salesforce</span><span>FinancialForce</span><span>Euna Budget Pro</span><span>Oracle EPM</span><span>Zoho</span><span>Dayforce</span><span>QuickBooks</span><span>Xero</span><span>Sage</span><span>CaseWare</span></div>
+</div>
+<div class="tg amber">
+<span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+<h4>Standards &amp; controls</h4><p>Accuracy and compliance</p>
+<div class="tchips"><span>ASPE</span><span>ASNPO</span><span>IFRS</span><span>CRA Tax</span><span>Audit &amp; review</span><span>Process risk</span></div>
+</div>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+
+
+<script>
+{
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- card <-> page ---------- */
+const SEGS = [['AI makes building tools easy. ',0],['Designing the right one',1],[" is the hard part. I'm a CPA who designs finance workflows: the whole process, the ",0],['people',1],[' who use it, and the ',0],['risks',1],[' inside it.',0]];
+const TOTAL = SEGS.reduce((n,g)=>n+g[0].length,0);
+let expanded=false, played=false, t0=null, iv=null, typed=0;
+$('lede').setAttribute('aria-label', SEGS.map(g=>g[0]).join(''));
+function paintLede(){
+  let left=typed;
+  $('ledeText').innerHTML = SEGS.map(([t,h])=>{const k=Math.max(0,Math.min(t.length,left));left-=t.length;return h?`<span class="hl">${esc(t.slice(0,k))}</span>`:esc(t.slice(0,k));}).join('');
+  const done = typed>=TOTAL;
+  $('caret').classList.toggle('done',done);
+  $('pillars').classList.toggle('show',done);
+}
+function stopType(){clearTimeout(t0);clearInterval(iv);}
+function setMode(e){
+  expanded=e;
+  for(const el of [$('stage'),$('card')]){el.classList.toggle('e',e);el.classList.toggle('c',!e);}
+  $('toggle').textContent = e ? '↑ Back to card' : 'See my work →';
+  $('details').hidden = !e;
+  if(e){$('details').style.animation='none';void $('details').offsetWidth;$('details').style.animation='';}
+}
+$('toggle').addEventListener('click',()=>{
+  stopType();
+  if(expanded){setMode(false);return;}
+  setMode(true);
+  if(played){typed=TOTAL;paintLede();return;}
+  played=true;typed=0;paintLede();
+  t0=setTimeout(()=>{iv=setInterval(()=>{typed=Math.min(TOTAL,typed+2);paintLede();if(typed>=TOTAL)clearInterval(iv);},18);},1500);
+});
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});
+  document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
+}));
+
+/* ---------- experience ---------- */
+const ICONS={
+  1:'<rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="m8 12 2.5 2.5L16 9"></path>',
+  2:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path>',
+  3:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"></path>',
+  4:'<path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>',
+  5:'<circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"></path>',
+  6:'<circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.4-4.4"></path>',
+  7:'<path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path>',
+  8:'<path d="M4 7h16M4 12h16M4 17h10"></path><path d="m17 15 2 2 3-4"></path>'};
+const R=[
+{years:'2025 – now',place:'Vancouver · Remote',title:'Financial Analyst',org:'Connective Support Society',summary:'Inside a multi-program non-profit, I own reporting and forecasting and spend roughly half my time reworking the finance operations behind them: removing manual steps, tightening controls and making the numbers more reliable.',
+ skills:[['Process improvement',90],['Financial accounting',85],['Systems & automation',85],['Financial analysis',80],['Review & oversight',75],['Operations & controls',75]],
+ areas:[
+ {t:'Close & reconciliation',i:1,color:'#7FA8F0',text:'Lead a large share of period-end close and maintain the asset and liability schedules. Redesigned the close process, workpapers and reconciliations, and review work prepared by junior and intermediate accountants.',tags:['Period close','Balance sheet schedules','Workpapers','Review']},
+ {t:'Budgeting & forecasting',i:2,color:'#5FCFB4',text:'Reporting, variance analysis and forecasting for 120+ cost centres. Built the corporate budgeting framework linking contracts, staffing and cost allocation.',tags:['ASNPO / ASPE','Variance analysis','Budget framework']},
+ {t:'Systems & automation',i:3,color:'#B59CF5',text:'Cut month-end reporting from 3 days to 1 hour. Implementing Euna Budget Pro, automated the finance inbox, and unified Salesforce, Zoho, Dayforce and payroll data.',tags:['Excel / VBA','Power Query','Copilot','Euna Budget Pro']},
+ {t:'Finance operations',i:4,color:'#F0B866',text:'Fully responsible for the petty cash section across 20+ houses: monthly reconciliations, day-to-day operation and maintenance, and resolving issues with programs. Through mergers and acquisitions, handled the accounting for multiple program transfers and aligned charts of accounts and reporting.',tags:['Petty cash','Program support','Program transfers','M&A']}]},
+{years:'2022 – 2025',place:'Vancouver · Hybrid',title:'Senior Accountant',org:'Martin Henry CPA',summary:'Led compilation and review engagements for a mid-market portfolio across medical, dental, legal, tech, education and property management.',
+ skills:[['Financial accounting',95],['Audit & review',85],['Team leadership',70],['Client advisory',65],['Tax',60]],
+ areas:[
+ {t:'Financial reporting',i:7,color:'#7FA8F0',text:'Led compilation and review engagements end to end for clients with revenue up to $50M, preparing statements under ASPE.',tags:['ASPE','Compilation','Review engagements']},
+ {t:'Specialized accounting',i:2,color:'#5FCFB4',text:'SaaS revenue recognition, fund accounting for educational bodies, trust accounting for professional practices and multi-entity rental allocations.',tags:['Revenue recognition','Fund accounting','Trust accounting']},
+ {t:'Audit readiness',i:6,color:'#B59CF5',text:'Prepared working papers, resolved complex GL and subledger reconciliations, and gave owners variance analysis on performance and tax position.',tags:['Working papers','Reconciliation','Variance analysis']},
+ {t:'Team & quality',i:5,color:'#F0B866',text:'Mentored and supervised junior accountants through each engagement and reviewed their files for accuracy and on-time delivery.',tags:['Mentoring','File review','CPA standards']}]},
+{years:'2021 – 2022',place:'Campbell River',title:'Staff Accountant',org:'Chan Nowosad Boates CPA',summary:'First role in Canadian public practice, building the audit and reporting foundation across several sectors.',
+ skills:[['Audit & review',85],['Financial accounting',80],['Reconciliation',75],['Sector knowledge',60]],
+ areas:[
+ {t:'Audit & review engagements',i:6,color:'#7FA8F0',text:'Supported engagements for First Nations organizations, financial institutions and property management entities.',tags:['Audit','Review','Multi-sector']},
+ {t:'Statements & working papers',i:7,color:'#5FCFB4',text:'Prepared financial statements and accurate working papers under ASPE and IFRS.',tags:['ASPE','IFRS','Working papers']},
+ {t:'Reconciliation',i:8,color:'#B59CF5',text:'Reconciled accounting records so reporting stayed consistent across systems.',tags:['Account reconciliation','Data consistency']}]},
+{years:'2017 – 2018',place:'Foshan, China',title:'Data Analyst Assistant',org:'Midea Group',summary:'Reporting automation for a global appliance manufacturer, where the interest in systems started.',
+ skills:[['Data & reporting',85],['Excel / VBA automation',80],['Financial analysis',55]],
+ areas:[
+ {t:'Reporting automation',i:3,color:'#B59CF5',text:'Built workflows that pulled data from Oracle EPM into Excel reporting templates, so management reports came out faster.',tags:['Oracle EPM','Excel','Data transformation']},
+ {t:'Recurring tools',i:8,color:'#5FCFB4',text:'Developed Excel macro tools for monthly reporting cycles, cutting manual processing across business units.',tags:['VBA macros','Monthly reporting']},
+ {t:'Performance tracking',i:2,color:'#7FA8F0',text:'Helped global business teams track performance on time with structured reporting logic.',tags:['Management reports','Global teams']}]}];
+let role=0;
+function renderRoles(){
+  $('rolelist').innerHTML=R.map((r,i)=>`<button type="button" class="rbtn${i===role?' on':''}" data-role="${i}"><span class="ry">${esc(r.years)}</span><span class="rt">${esc(r.title)}</span><span class="ro">${esc(r.org)}</span></button>`).join('');
+  const r=R[role];
+  const bars=`<div class="skills"><span class="sub">Skills in this role</span>${r.skills.map(([n,v],k)=>`<div class="sk"><div class="skl"><span>${esc(n)}</span><span class="skv">${v}</span></div><div class="skt"><i style="--w:${v}%;--d:${k*80}ms"></i></div></div>`).join('')}</div>`;
+  const areas=`<div class="areas n${r.areas.length}">${r.areas.map(a=>`<div class="area" style="--c:${a.color}"><span class="aic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[a.i]}</svg></span><strong>${esc(a.t)}</strong><p>${esc(a.text)}</p><div class="atags">${a.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('')}</div>`;
+  $('rdetail').innerHTML=`<div class="rdetail fade"><div class="rtop"><div class="rhead"><span class="rmeta">${esc(r.years)} · ${esc(r.place)}</span><h3>${esc(r.title)}</h3><p class="org">${esc(r.org)}</p><p class="rsum">${esc(r.summary)}</p></div>${bars}</div>${areas}</div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$('rdetail').querySelectorAll('.skt i').forEach(x=>x.classList.add('go'))));
+}
+$('rolelist').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(!b)return;role=+b.dataset.role;renderRoles();});
+renderRoles();
+
+
+}
+
+</script>
+</body>
+</html>
