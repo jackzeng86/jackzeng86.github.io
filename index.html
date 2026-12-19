@@ -179,8 +179,9 @@ section[data-panel]{display:block}
 .rdetail{display:block!important}
 .rtop .rhead{grid-column:auto}
 .areas.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.areas.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:760px){.areas.n3,.areas.n4{grid-template-columns:1fr}}
+.areas.n4,.areas.n5{grid-template-columns:repeat(2,minmax(0,1fr))}
+.areas.n5 .area:last-child{grid-column:1/-1}
+@media (max-width:760px){.areas.n3,.areas.n4,.areas.n5{grid-template-columns:1fr}}
 @media (max-width:760px){.rtop{grid-template-columns:1fr;gap:16px}}
 </style>
 </head>
@@ -353,8 +354,9 @@ const R=[
  areas:[
  {t:'Planning & decision support',i:2,color:'#5FCFB4',text:'Planning, variance analysis and forecasting for 120+ cost centres, with the corporate budgeting framework linking contracts, staffing and cost allocation. Built financing models for 10 properties; one supported a funder mortgage application and is now reused by staff.',tags:['Forecasting','Budget framework','Financing models','Board reporting']},
  {t:'AI-assisted work, reviewed',i:1,color:'#B59CF5',text:'Use AI tools for payroll journals, forecasts and reporting, and check each output against reconciliations and review before it is used. Write SOPs so the team can follow the same steps. Set up role-based access in Euna Budget Pro so confidential figures cannot be inferred.',tags:['Review checkpoints','Reconciliation controls','Role-based access','Codex / Copilot']},
- {t:'Close & reconciliation',i:8,color:'#7FA8F0',text:'Carry a large share of period-end close and maintain the asset and liability schedules. Redesigned the workpapers and reconciliations, cut month-end reporting from 3 days to 1 hour, and review work prepared by junior and intermediate accountants.',tags:['Period close','Balance sheet schedules','Workpapers','Review']},
- {t:'Finance operations',i:4,color:'#F0B866',text:'Fully responsible for the petty cash section across 20+ houses: monthly reconciliations, day-to-day operation and maintenance, and resolving issues with programs. Through mergers and acquisitions, handled the accounting for multiple program transfers and aligned charts of accounts and reporting.',tags:['Petty cash','Program support','Program transfers','M&A']}]},
+ {t:'Close & reconciliation',i:8,color:'#7FA8F0',text:'Carry a large share of period-end close and maintain the asset and liability schedules. Redesigned the workpapers and reconciliations, cut month-end reporting from 3 days to 1 hour, and review work prepared by other accountants.',tags:['Period close','Balance sheet schedules','Workpapers','Review']},
+ {t:'Leading & reviewing work',i:5,color:'#F0B866',text:'Lead parts of projects with senior and intermediate accountants, train them on processes, and review their work before it is finalized. Responsible for the quality of what those projects deliver.',tags:['Training','Review','Project lead']},
+ {t:'Finance operations',i:4,color:'#7FA8F0',text:'Fully responsible for the petty cash section across 20+ houses: monthly reconciliations, day-to-day operation and maintenance, and resolving issues with programs. Through mergers and acquisitions, handled the accounting for multiple program transfers and aligned charts of accounts and reporting.',tags:['Petty cash','Program support','Program transfers','M&A']}]},
 {years:'2022 – 2025',place:'Vancouver · Hybrid',title:'Senior Staff Accountant',org:'Martin Henry CPA',summary:'Led compilation and review engagements for a mid-market portfolio across medical, dental, legal, tech, education and property management.',
  skills:[['Financial accounting',95],['Audit & review',85],['Team leadership',70],['Client advisory',65],['Tax',60]],
  areas:[
