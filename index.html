@@ -216,7 +216,7 @@ section[data-panel]{display:block}
 </svg>
 <div class="pl"><span class="pn">01</span><strong>Close to the decision</strong><span>Forecasts, models and trade-offs that managers and executives act on.</span></div>
 <div class="pl"><span class="pn">02</span><strong>Know the rules</strong><span>Funder restrictions, which money can move, and who signs off.</span></div>
-<div class="pl"><span class="pn">03</span><strong>Verify before trust</strong><span>AI output is rebuilt into traceable, auditable workpapers before it is used.</span></div>
+<div class="pl"><span class="pn">03</span><strong>Speed with verification</strong><span>AI accelerates the work; reconciliation and traceable workpapers make it reliable.</span></div>
 <div class="pl"><span class="pn">04</span><strong>Own the outcome</strong><span>Controls designed in up front, and a clear owner when something goes wrong.</span></div>
 </div>
 
@@ -281,7 +281,7 @@ section[data-panel]{display:block}
 </div>
 <div class="tg violet">
 <span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg></span>
-<h4>AI tools</h4><p>Used with review and sign-off</p>
+<h4>AI tools</h4><p>Faster analysis, verified results</p>
 <div class="tchips"><span>Microsoft Copilot</span><span>Gemini</span><span>Claude</span><span>ChatGPT Codex</span></div>
 </div>
 <div class="tg teal">
@@ -304,7 +304,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- card <-> page ---------- */
-const SEGS = [['AI can produce numbers fast. ',0],['Knowing when to trust them',1],[" is the hard part. I'm a CPA in FP&A, working on how finance can use AI with the right ",0],['checks',1],[', ',0],['controls',1],[' and ',0],['accountability',1],['.',0]];
+const SEGS = [['AI makes analysis faster. ',0],['Making the results reliable',1],[" is where finance adds value. I'm a CPA in FP&A who uses AI to move faster while keeping the ",0],['verification',1],[', ',0],['audit trail',1],[' and ',0],['judgment',1],[' that decisions depend on.',0]];
 const TOTAL = SEGS.reduce((n,g)=>n+g[0].length,0);
 let expanded=false, played=false, t0=null, iv=null, typed=0;
 $('lede').setAttribute('aria-label', SEGS.map(g=>g[0]).join(''));
@@ -349,11 +349,11 @@ const ICONS={
   7:'<path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path>',
   8:'<path d="M4 7h16M4 12h16M4 17h10"></path><path d="m17 15 2 2 3-4"></path>'};
 const R=[
-{years:'2025 – now',place:'Vancouver · Remote',title:'Financial Analyst (senior-level scope)',org:'Connective Support Society',summary:'Inside a multi-program non-profit funded by several provincial agencies, I own planning, forecasting and financing models, and I use AI tools in our finance work, rebuilding their output into auditable workpapers before anyone relies on it.',
+{years:'2025 – now',place:'Vancouver · Remote',title:'Financial Analyst (senior-level scope)',org:'Connective Support Society',summary:'Inside a multi-program non-profit funded by several provincial agencies, I own planning, forecasting and financing models, and I use AI to accelerate our analysis while keeping the controls that make results reliable.',
  skills:[['Financial planning & analysis',90],['Controls & review',85],['Financial accounting',85],['Funder & program finance',80],['Systems & AI tools',80],['Process improvement',75]],
  areas:[
  {t:'Planning & decision support',i:2,color:'#5FCFB4',text:'Planning, variance analysis and forecasting for 120+ cost centres, with the corporate budgeting framework linking contracts, staffing and cost allocation. Built the property financing models used in funder mortgage applications.',tags:['Forecasting','Budget framework','Financing models','Board reporting']},
- {t:'AI output to auditable workpapers',i:1,color:'#B59CF5',text:'AI output is rarely usable as it comes: notes pile up, logic is tangled, and figures are hard-coded with no trail back to their source. I use AI tools for payroll journals, forecasts and reporting, but never take the result as-is. I review it for errors and risk, challenge its logic, and rebuild it into auditable workpapers with traceable formulas and documented reasoning. I also write SOPs so the team follows the same review steps. Set up role-based access in Euna Budget Pro so confidential figures cannot be inferred.',tags:['Audit trail','Traceable formulas','Workpaper review','Role-based access','Codex / Copilot']},
+ {t:'AI-assisted analysis & verification',i:1,color:'#B59CF5',text:'I use AI tools to accelerate payroll, forecasting and reporting work, and own the verification behind it: reconcile results to source data, test the logic and assumptions, and convert the output into audit-ready workpapers with traceable formulas in place of hard-coded figures and documented derivations. I wrote SOPs so the team applies the same review steps. Set up role-based access in Euna Budget Pro so confidential figures cannot be inferred.',tags:['Audit trail','Traceable formulas','Workpaper review','Role-based access','Codex / Copilot']},
  {t:'Close & reconciliation',i:8,color:'#7FA8F0',text:'Carry a large share of period-end close and maintain the asset and liability schedules. Redesigned the workpapers and reconciliations, cut month-end reporting from 3 days to 1 hour, and review work prepared by other accountants.',tags:['Period close','Balance sheet schedules','Workpapers','Review']},
  {t:'Process handover, training & review',i:5,color:'#F0B866',text:'I build a process, run it until it is stable, then train a colleague to take it over. An intermediate accountant now prepares petty cash for 20 houses, and a senior accountant runs upload automation, cross-platform data conversion, closing reconciliations and audit-ready workpapers I built. I keep reviewing and monitoring that work and am their go-to for exceptions.',tags:['Training','Handover','Review','SOPs']},
  {t:'Finance operations',i:4,color:'#7FA8F0',text:'Ran petty cash for 20 houses, covering both cash on hand and bank accounts, and set up its process, reconciliations and SOP before handing preparation to an intermediate accountant; still resolve issues with programs. Through mergers and acquisitions, handled the accounting for multiple program transfers and aligned charts of accounts and reporting.',tags:['Petty cash','Program support','Program transfers','M&A']}]},
